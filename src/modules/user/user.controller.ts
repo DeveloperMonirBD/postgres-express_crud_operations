@@ -3,7 +3,6 @@ import { userServices } from './user.service';
 
 // create user
 const createUser = async (req: Request, res: Response) => {
-
     try {
         const result = await userServices.createUser(req.body);
 

@@ -3,11 +3,12 @@ import jwt from 'jsonwebtoken';
 import { pool } from '../../config/db';
 
 import { env } from '../../config/env';
+import config from '../../config';
 
 const loginUser = async (email: string, password: string) => {
     // Find user
     const result = await pool.query(
-        `SELECT id, name, email, password FROM users WHERE email = $1`,
+        `SELECT id, name, email, password, role FROM users WHERE email = $1`,
         [email]
     );
 
@@ -26,13 +27,14 @@ const loginUser = async (email: string, password: string) => {
     }
 
     // JWT Secret
-    const secret = env.JWT_SECRET;
+    const secret = config.jwtSecret as string;
 
     // JWT Payload
     const payload = {
         userId: user.id,
         name: user.name,
-        email: user.email
+        email: user.email,
+        role: user.role
     };
 
     // Generate JWT
